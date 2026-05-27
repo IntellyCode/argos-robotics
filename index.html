@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loaden — Argos Robotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E85D04;
+      --black: #111;
+      --white: #fff;
+      --gray: #f4f4f4;
+      --text-muted: #666;
+      --border: #e0e0e0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo-box {
+      width: 32px;
+      height: 32px;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 5px;
+    }
+
+    .nav-logo-box img {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--black);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+
+    /* HERO TEXT */
+    .hero {
+      margin-bottom: 3.5rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      color: var(--black);
+    }
+
+    h1 span { color: var(--orange); }
+
+    .hero p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #444;
+      max-width: 620px;
+      margin-bottom: 0.9rem;
+    }
+
+    /* VIDEOS */
+    .videos {
+      margin-bottom: 3.5rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .video-block {
+      margin-bottom: 2.5rem;
+    }
+
+    .video-block:last-child { margin-bottom: 0; }
+
+    .video-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #000;
+      display: block;
+      position: relative;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 16:9 videos fill the container width */
+    .video-wrapper.ratio-16-9 {
+      aspect-ratio: 16/9;
+    }
+
+    .video-wrapper.ratio-16-9 video {
+      object-fit: contain;
+    }
+
+    /* 9:16 (portrait) videos: on wide viewports show at a capped width
+       so they don't stretch — black bars come from the background */
+    .video-wrapper.ratio-9-16 {
+      aspect-ratio: 9/16;
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (min-width: 601px) {
+      /* On landscape/wide screens keep portrait video contained with black sides */
+      .video-wrapper.ratio-9-16 {
+        aspect-ratio: 16/9;
+        max-width: 100%;
+      }
+      .video-wrapper.ratio-9-16 video {
+        object-fit: contain;
+        height: 100%;
+        width: 100%;
+      }
+    }
+
+    .video-caption {
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* LINKS */
+    .links {
+      margin-bottom: 3.5rem;
+    }
+
+    .link-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--black);
+      transition: border-color 0.15s, color 0.15s;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .link-pill:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    .link-pill svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    @media (max-width: 480px) {
+      nav { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      h1 { font-size: 1.6rem; }
+      footer { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <div class="nav-logo-box">
+      <img src="media/Logo Orange.png" alt="Argos Robotics logo">
+    </div>
+    <span class="nav-name">Argos Robotics</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="https://www.instagram.com/argos_robotics/" target="_blank">Instagram</a></li>
+    <li><a href="https://github.com/IntellyCode/loaden_rs" target="_blank">GitHub</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Construction Robotics · Munich, 2026</div>
+    <h1>Loaden — an autonomous site assistant that <span>carries the load.</span></h1>
+    <p>Construction tradespeople spend roughly 30% of their working day moving tools and materials. Loaden follows its assigned worker, carries up to 50 kg, and navigates stairs — so skilled workers get paid for what they do best.</p>
+    <p>Built by Argos Robotics. Currently developing the stair-capable MVP.</p>
+  </div>
+
+  <!-- VIDEOS -->
+  <div class="videos">
+    <div class="section-title">Videos</div>
+
+    <div class="video-block">
+      <div class="video-label">01 — JA StartUp Cyprus Competition Pitch</div>
+      <div class="video-wrapper ratio-16-9">
+        <video controls preload="metadata">
+          <source src="media/pitch.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-caption">Live pitch at JA StartUp Cyprus, 2026.
+        Loaden drives autonomously on stage.</div>
+    </div>
+
+    <div class="video-block">
+      <div class="video-label">02 — Robot Testing Footage</div>
+      <div class="video-wrapper ratio-9-16">
+        <video controls preload="metadata">
+          <source src="media/testing.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-caption">Early testing — Loaden following a person and navigating autonomously.</div>
+    </div>
+
+  </div>
+
+  <!-- LINKS -->
+  <div class="links">
+    <div class="section-title">Links</div>
+    <div class="link-row">
+      <a href="https://www.instagram.com/argos_robotics/" target="_blank" class="link-pill">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a href="https://github.com/IntellyCode/loaden_rs" target="_blank" class="link-pill">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/feed/update/urn:li:activity:7455585294097129473/" target="_blank" class="link-pill">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span>© 2026 Argos Robotics</span>
+  <span>Loaden — Construction Robotics</span>
+</footer>
+
+</body>
+</html>

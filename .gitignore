@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# JetBrains IDE
+.idea/
+*.iml
+
+# Editor swap/backup files
+*.swp
+*.swo
+*~
